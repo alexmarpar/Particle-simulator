@@ -1,9 +1,10 @@
 #ifndef FIGURES
 #define FUNCIONES
+#include <GL/gl.h>
+#include <GL/glu.h>
 void draw_square() {
 
 	// Dibujar las seis caras del cubo.
-        glBegin(GL_QUADS);
 
         // Cara frontal: rojo
         glColor3f(1, 0, 0);
@@ -47,7 +48,6 @@ void draw_square() {
         glVertex3f( 1, -1,  1);
         glVertex3f(-1, -1,  1);
 
-        glEnd();
 }
 
 #endif
