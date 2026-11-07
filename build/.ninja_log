@@ -1,0 +1,7 @@
+# ninja log v7
+1	583	1794067083015374440	CMakeFiles/particulate-simulator.dir/main.cpp.o	826f960ae59e1020
+1	3	1794066123499751566	clean	7adf74806070bde8
+1	49	1794066404653382242	CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o	38360ddcef27f06b
+1	58	1794067407709012651	build.ninja	9c43a8b0d69f0fcf
+1	58	1794067407708012616	/home/alex/Github/particulate-simulator/build/cmake_install.cmake	9c43a8b0d69f0fcf
+1	56	1794067409479072523	particulate-simulator	ef46aeecfef09a61

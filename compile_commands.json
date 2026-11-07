@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/alex/Github/particulate-simulator/build",
+  "command": "/usr/bin/g++ -g -std=gnu++17 -o CMakeFiles/particulate-simulator.dir/main.cpp.o -c /home/alex/Github/particulate-simulator/main.cpp",
+  "file": "/home/alex/Github/particulate-simulator/main.cpp",
+  "output": "/home/alex/Github/particulate-simulator/build/CMakeFiles/particulate-simulator.dir/main.cpp.o"
+},
+{
+  "directory": "/home/alex/Github/particulate-simulator/build",
+  "command": "/usr/bin/g++ -g -std=gnu++17 -o CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o -c /home/alex/Github/particulate-simulator/FIGURES/square.cpp",
+  "file": "/home/alex/Github/particulate-simulator/FIGURES/square.cpp",
+  "output": "/home/alex/Github/particulate-simulator/build/CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o"
+}
+]

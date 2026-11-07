@@ -1,18 +1,9 @@
-
-#include <GLFW/glfw3.h>
-#include <GL/gl.h>
-#include <GL/glu.h>
 #include <iostream>
-#include "./FIGURES/square.h" 
-
-void auxiliar() {
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-    draw_square(); // Tu función para dibujar el cuadrado
-
-    glfwSwapBuffers(); // ◄ CRUCIAL: Intercambia el búfer oculto con el visible
-}
-
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include "FIGURES/square.h"
 
 int main() {
     if (!glfwInit()) {
@@ -20,7 +11,6 @@ int main() {
         return -1;
     }
 
-    // OpenGL clásico para utilizar glBegin, glRotatef, etc.
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 
@@ -33,24 +23,15 @@ int main() {
         glfwTerminate();
         return -1;
     }
-    
-	void auxiliar() {
-    	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-    	draw_square(); // Tu función para dibujar el cuadrado
-
-    	glfwSwapBuffers(); // ◄ CRUCIAL: Intercambia el búfer oculto con el visible
-	}
-
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1);
 
     glEnable(GL_DEPTH_TEST);
 
-    // Configurar la perspectiva de la cámara.
+    // 1. Matrix with projection
     glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
-    gluPerspective(45.0, 800.0 / 600.0, 0.1, 100.0);
+    glm::mat4 projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 100.0f);
+    glLoadMatrixf(glm::value_ptr(projection));
 
     float rotationx = 0.0f;
     float rotationy = 0.0f;
@@ -59,33 +40,36 @@ int main() {
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, true);
 
-        // Actualizar la rotación.
-	rotationx += 1.0f;
-	rotationy += 3.0f;
+        // Update rotation
+        rotationx += 1.0f;
+        rotationy += 3.0f;
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+        // 2. Matrix Model-View with GLM
         glMatrixMode(GL_MODELVIEW);
-        glLoadIdentity();
+        glm::mat4 modelView = glm::mat4(1.0f); // Equivalente a glLoadIdentity()
 
-        // Alejar la cámara del cubo.
-        glTranslatef(0.0f, 0.0f, -5.0f);
+        // zoom out the camera of the cube
+        modelView = glm::translate(modelView, glm::vec3(0.0f, 0.0f, -5.0f));
 
-        // Rotar el objeto en ambos ejes.
-	glRotatef(rotationx, 0.0f, 0.0f, 1.0f);
-	// ROtar eje y también.
-	glRotatef(rotationy, 0.0f, 0.0f, 1.0f);
+        // Rotate over x and y 
+        modelView = glm::rotate(modelView, glm::radians(rotationx), glm::vec3(1.0f, 0.0f, 0.0f));
+        modelView = glm::rotate(modelView, glm::radians(rotationy), glm::vec3(0.0f, 1.0f, 0.0f));
+
+        // Send calculated matrix to OpenGL
+        glLoadMatrixf(glm::value_ptr(modelView));
         
-	// Dibujar las seis caras del cubo.
-	glBegin(GL_QUADS);
-	auxiliar();
-	glutDisplayFunc(auxiliar)
-	glEnd;
+        glBegin(GL_QUADS);
+        draw_square();
+        glEnd(); 
+
+        glfwSwapBuffers(window);
         glfwPollEvents();
     }
 
     glfwDestroyWindow(window);
     glfwTerminate();
-
     return 0;
 }
+

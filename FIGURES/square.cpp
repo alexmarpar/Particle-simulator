@@ -2,6 +2,7 @@
 #define FUNCIONES
 #include <GL/gl.h>
 #include <GL/glu.h>
+#include "square.h"
 void draw_square() {
 
 	// Dibujar las seis caras del cubo.
