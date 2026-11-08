@@ -1,9 +1,10 @@
 #include <iostream>
+#include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include "FIGURES/square.h"
+#include "FIGURES/figures.h"
 
 int main() {
     if (!glfwInit()) {
@@ -25,6 +26,10 @@ int main() {
     }
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1);
+    if (!gladLoadGL(glfwGetProcAddress)) {
+        std::cerr << "Error initializing glad";
+        return -1;
+    }
 
     glEnable(GL_DEPTH_TEST);
 
@@ -48,7 +53,7 @@ int main() {
 
         // 2. Matrix Model-View with GLM
         glMatrixMode(GL_MODELVIEW);
-        glm::mat4 modelView = glm::mat4(1.0f); // Equivalente a glLoadIdentity()
+        glm::mat4 modelView = glm::mat4(1.0f);
 
         // zoom out the camera of the cube
         modelView = glm::translate(modelView, glm::vec3(0.0f, 0.0f, -5.0f));
@@ -62,8 +67,8 @@ int main() {
         
         glBegin(GL_QUADS);
         draw_square();
-        glEnd(); 
-
+        glEnd();
+        draw_circle(3,100);
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

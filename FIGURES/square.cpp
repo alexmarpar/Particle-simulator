@@ -1,8 +1,6 @@
-#ifndef FIGURES
-#define FUNCIONES
 #include <GL/gl.h>
 #include <GL/glu.h>
-#include "square.h"
+#include "figures.h"
 void draw_square() {
 
 	// Dibujar las seis caras del cubo.
@@ -51,4 +49,3 @@ void draw_square() {
 
 }
 
-#endif

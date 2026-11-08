@@ -52,15 +52,35 @@ build cmake_object_order_depends_target_particulate-simulator: phony || .
 build CMakeFiles/particulate-simulator.dir/main.cpp.o: CXX_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/main.cpp || cmake_object_order_depends_target_particulate-simulator
   CONFIG = Debug
   DEP_FILE = CMakeFiles/particulate-simulator.dir/main.cpp.o.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -g -std=gnu++20
+  INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
   OBJECT_DIR = CMakeFiles/particulate-simulator.dir
   OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+
+build CMakeFiles/particulate-simulator.dir/external/src/gl.c.o: C_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/external/src/gl.c || cmake_object_order_depends_target_particulate-simulator
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/particulate-simulator.dir/external/src/gl.c.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
+  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir/external/src
   TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
 
 build CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o: CXX_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/FIGURES/square.cpp || cmake_object_order_depends_target_particulate-simulator
   CONFIG = Debug
   DEP_FILE = CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -g -std=gnu++20
+  INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
+  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir/FIGURES
+  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+
+build CMakeFiles/particulate-simulator.dir/FIGURES/circle.cpp.o: CXX_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/FIGURES/circle.cpp || cmake_object_order_depends_target_particulate-simulator
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/particulate-simulator.dir/FIGURES/circle.cpp.o.d
+  FLAGS = -g -std=gnu++20
+  INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
   OBJECT_DIR = CMakeFiles/particulate-simulator.dir
   OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir/FIGURES
   TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
@@ -73,7 +93,7 @@ build CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o: CXX_COMPILER__p
 #############################################
 # Link the executable particulate-simulator
 
-build particulate-simulator: CXX_EXECUTABLE_LINKER__particulate-simulator_Debug CMakeFiles/particulate-simulator.dir/main.cpp.o CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o | /usr/lib/libGL.so /usr/lib/libglfw.so.3.5 /usr/lib/libglm.a
+build particulate-simulator: CXX_EXECUTABLE_LINKER__particulate-simulator_Debug CMakeFiles/particulate-simulator.dir/main.cpp.o CMakeFiles/particulate-simulator.dir/external/src/gl.c.o CMakeFiles/particulate-simulator.dir/FIGURES/square.cpp.o CMakeFiles/particulate-simulator.dir/FIGURES/circle.cpp.o | /usr/lib/libGL.so /usr/lib/libglfw.so.3.5 /usr/lib/libglm.a
   CONFIG = Debug
   DEP_FILE = CMakeFiles/particulate-simulator.dir/link.d
   FLAGS = -g
