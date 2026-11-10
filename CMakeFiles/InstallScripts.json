@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/alex/Github/particulate-simulator/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -69,6 +69,7 @@ int main() {
         draw_square();
         glEnd();
         draw_circle(3,100);
+	draw_sphere(2,100,100);
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

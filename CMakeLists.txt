@@ -4,7 +4,7 @@ project(particulate-simulator)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(particulate-simulator main.cpp external/src/gl.c FIGURES/square.cpp FIGURES/circle.cpp)
+add_executable(particulate-simulator main.cpp external/src/gl.c FIGURES/square.cpp FIGURES/circle.cpp FIGURES/sphere.cpp)
 
 find_package(OpenGL REQUIRED COMPONENTS)
 find_package(glfw3 REQUIRED)
