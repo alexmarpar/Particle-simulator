@@ -40,7 +40,8 @@ int main() {
 
     float rotationx = 0.0f;
     float rotationy = 0.0f;
-    
+   
+   printf("Starting rendering...");
     while (!glfwWindowShouldClose(window)) {
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, true);
@@ -66,10 +67,12 @@ int main() {
         glLoadMatrixf(glm::value_ptr(modelView));
         
         glBegin(GL_QUADS);
-        draw_square();
-        glEnd();
+        //draw_square();
+	glEnd();
         draw_circle(3,100);
+	//glEnd();
 	draw_sphere(2,100,100);
+	glEnd();
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
