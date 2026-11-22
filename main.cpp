@@ -66,13 +66,8 @@ int main() {
         // Send calculated matrix to OpenGL
         glLoadMatrixf(glm::value_ptr(modelView));
         
-        glBegin(GL_QUADS);
-        //draw_square();
-	glEnd();
-        draw_circle(3,100);
-	//glEnd();
-	draw_sphere(2,100,100);
-	glEnd();
+        //draw_circle(3,100);   
+        draw_sphere(0.8f, 30, 20, 0.0f, 0.0f, 1.0f);
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

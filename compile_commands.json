@@ -22,5 +22,11 @@
   "command": "/usr/bin/g++ -I/home/alex/Github/particulate-simulator/external/include -g -std=gnu++20 -o CMakeFiles/particulate-simulator.dir/FIGURES/circle.cpp.o -c /home/alex/Github/particulate-simulator/FIGURES/circle.cpp",
   "file": "/home/alex/Github/particulate-simulator/FIGURES/circle.cpp",
   "output": "/home/alex/Github/particulate-simulator/build/CMakeFiles/particulate-simulator.dir/FIGURES/circle.cpp.o"
+},
+{
+  "directory": "/home/alex/Github/particulate-simulator/build",
+  "command": "/usr/bin/g++ -I/home/alex/Github/particulate-simulator/external/include -g -std=gnu++20 -o CMakeFiles/particulate-simulator.dir/FIGURES/sphere.cpp.o -c /home/alex/Github/particulate-simulator/FIGURES/sphere.cpp",
+  "file": "/home/alex/Github/particulate-simulator/FIGURES/sphere.cpp",
+  "output": "/home/alex/Github/particulate-simulator/build/CMakeFiles/particulate-simulator.dir/FIGURES/sphere.cpp.o"
 }
 ]
