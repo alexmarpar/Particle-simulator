@@ -1,0 +1,15 @@
+#include <glad/gl.h>
+#include "figures.h"
+
+
+class proton {
+
+private:
+    // nuclear forces
+    
+public:
+    
+    //draw our tree quarks.
+    draw_sphere
+
+    }

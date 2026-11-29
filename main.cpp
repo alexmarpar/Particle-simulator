@@ -38,8 +38,8 @@ int main() {
     glm::mat4 projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 100.0f);
     glLoadMatrixf(glm::value_ptr(projection));
 
-    float rotationx = 0.0f;
-    float rotationy = 0.0f;
+    float rotationx;
+    float rotationy;
    
    printf("Starting rendering...");
     while (!glfwWindowShouldClose(window)) {
@@ -67,7 +67,7 @@ int main() {
         glLoadMatrixf(glm::value_ptr(modelView));
         
         //draw_circle(3,100);   
-        draw_sphere(0.8f, 30, 20, 0.0f, 0.0f, 1.0f);
+        draw_proton();
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

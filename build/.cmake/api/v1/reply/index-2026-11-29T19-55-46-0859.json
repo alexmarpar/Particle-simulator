@@ -17,25 +17,25 @@
 		{
 			"isDirty" : false,
 			"major" : 4,
-			"minor" : 4,
-			"patch" : 5,
-			"string" : "4.4.5",
+			"minor" : 5,
+			"patch" : 1,
+			"string" : "4.5.1",
 			"suffix" : ""
 		}
 	},
 	"objects" : 
 	[
 		{
-			"jsonFile" : "codemodel-v2-feb4f16b82568f7bd2cc.json",
+			"jsonFile" : "codemodel-v2-d94f6ae828b0a9399fcd.json",
 			"kind" : "codemodel",
 			"version" : 
 			{
 				"major" : 2,
-				"minor" : 11
+				"minor" : 12
 			}
 		},
 		{
-			"jsonFile" : "cmakeFiles-v1-c1fceaaba33921f7cc13.json",
+			"jsonFile" : "cmakeFiles-v1-e48dac4482d43f560874.json",
 			"kind" : "cmakeFiles",
 			"version" : 
 			{
@@ -48,7 +48,7 @@
 	{
 		"cmakeFiles-v1" : 
 		{
-			"jsonFile" : "cmakeFiles-v1-c1fceaaba33921f7cc13.json",
+			"jsonFile" : "cmakeFiles-v1-e48dac4482d43f560874.json",
 			"kind" : "cmakeFiles",
 			"version" : 
 			{
@@ -58,12 +58,12 @@
 		},
 		"codemodel-v2" : 
 		{
-			"jsonFile" : "codemodel-v2-feb4f16b82568f7bd2cc.json",
+			"jsonFile" : "codemodel-v2-d94f6ae828b0a9399fcd.json",
 			"kind" : "codemodel",
 			"version" : 
 			{
 				"major" : 2,
-				"minor" : 11
+				"minor" : 12
 			}
 		}
 	}

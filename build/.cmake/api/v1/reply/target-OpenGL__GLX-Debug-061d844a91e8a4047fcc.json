@@ -32,13 +32,13 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 847,
+				"line" : 732,
 				"parent" : 2
 			},
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 855,
+				"line" : 740,
 				"parent" : 2
 			}
 		]
@@ -46,15 +46,22 @@
 	"codemodelVersion" : 
 	{
 		"major" : 2,
-		"minor" : 11
+		"minor" : 12
 	},
-	"id" : "OpenGL::EGL::@6890427a1f51a3e7e1df",
+	"id" : "OpenGL::GLX::@6890427a1f51a3e7e1df",
 	"imported" : true,
 	"interfaceCompileDependencies" : 
 	[
 		{
 			"backtrace" : 4,
 			"id" : "OpenGL::OpenGL::@6890427a1f51a3e7e1df"
+		}
+	],
+	"interfaceIncludes" : 
+	[
+		{
+			"isSystem" : true,
+			"path" : "/usr/include"
 		}
 	],
 	"interfaceLinkLibraries" : 
@@ -65,7 +72,7 @@
 		}
 	],
 	"local" : true,
-	"name" : "OpenGL::EGL",
+	"name" : "OpenGL::GLX",
 	"paths" : 
 	{
 		"build" : ".",

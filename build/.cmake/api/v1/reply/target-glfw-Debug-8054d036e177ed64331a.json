@@ -57,10 +57,17 @@
 	"codemodelVersion" : 
 	{
 		"major" : 2,
-		"minor" : 11
+		"minor" : 12
 	},
 	"id" : "glfw::@6890427a1f51a3e7e1df",
 	"imported" : true,
+	"interfaceIncludes" : 
+	[
+		{
+			"isSystem" : true,
+			"path" : "/usr/include"
+		}
+	],
 	"local" : true,
 	"name" : "glfw",
 	"nameOnDisk" : "libglfw.so.3.5",
