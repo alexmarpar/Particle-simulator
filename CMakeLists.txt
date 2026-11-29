@@ -1,14 +1,14 @@
 cmake_minimum_required(VERSION 3.10)
-project(particulate-simulator)
+project(particle-simulator)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(particulate-simulator main.cpp external/src/gl.c FIGURES/sphere.cpp FIGURES/proton.cpp)
+add_executable(particle-simulator main.cpp external/src/gl.c FIGURES/sphere.cpp FIGURES/proton.cpp)
 
 find_package(OpenGL REQUIRED COMPONENTS)
 find_package(glfw3 REQUIRED)
 find_package(glm REQUIRED)
 
-target_include_directories(particulate-simulator PRIVATE external/include)
-target_link_libraries(particulate-simulator PRIVATE OpenGL::GL glfw glm::glm)
+target_include_directories(particle-simulator PRIVATE external/include)
+target_link_libraries(particle-simulator PRIVATE OpenGL::GL glfw glm::glm)

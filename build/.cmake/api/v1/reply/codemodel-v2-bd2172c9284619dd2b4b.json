@@ -135,7 +135,7 @@
 					[
 						0
 					],
-					"name" : "particulate-simulator",
+					"name" : "particle-simulator",
 					"targetIndexes" : 
 					[
 						0
@@ -146,9 +146,9 @@
 			[
 				{
 					"directoryIndex" : 0,
-					"id" : "particulate-simulator::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-particulate-simulator-Debug-3e1ab3342572143a6f7e.json",
-					"name" : "particulate-simulator",
+					"id" : "particle-simulator::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-particle-simulator-Debug-75a13c8a4d4a35728e13.json",
+					"name" : "particle-simulator",
 					"projectIndex" : 0
 				}
 			]

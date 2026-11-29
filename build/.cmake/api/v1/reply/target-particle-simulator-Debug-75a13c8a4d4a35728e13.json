@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "particulate-simulator"
+			"path" : "particle-simulator"
 		}
 	],
 	"backtrace" : 1,
@@ -116,7 +116,7 @@
 			]
 		}
 	],
-	"id" : "particulate-simulator::@6890427a1f51a3e7e1df",
+	"id" : "particle-simulator::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
@@ -158,8 +158,8 @@
 			"id" : "glm::glm::@6890427a1f51a3e7e1df"
 		}
 	],
-	"name" : "particulate-simulator",
-	"nameOnDisk" : "particulate-simulator",
+	"name" : "particle-simulator",
+	"nameOnDisk" : "particle-simulator",
 	"paths" : 
 	{
 		"build" : ".",

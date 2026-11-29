@@ -11,7 +11,7 @@
 # =============================================================================
 
 # =============================================================================
-# Project: particulate-simulator
+# Project: particle-simulator
 # Configurations: Debug
 # =============================================================================
 
@@ -41,70 +41,70 @@ include CMakeFiles/rules.ninja
 
 cmake_ninja_workdir = /home/alex/Github/particulate-simulator/build/
 # =============================================================================
-# Object build statements for EXECUTABLE target particulate-simulator
+# Object build statements for EXECUTABLE target particle-simulator
 
 
 #############################################
-# Order-only phony target for particulate-simulator
+# Order-only phony target for particle-simulator
 
-build cmake_object_order_depends_target_particulate-simulator: phony || .
+build cmake_object_order_depends_target_particle-simulator: phony || .
 
-build CMakeFiles/particulate-simulator.dir/main.cpp.o: CXX_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/main.cpp || cmake_object_order_depends_target_particulate-simulator
+build CMakeFiles/particle-simulator.dir/main.cpp.o: CXX_COMPILER__particle-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/main.cpp || cmake_object_order_depends_target_particle-simulator
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/particulate-simulator.dir/main.cpp.o.d
+  DEP_FILE = CMakeFiles/particle-simulator.dir/main.cpp.o.d
   FLAGS = -g -std=gnu++20
   INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
-  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
-  OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir
-  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_DIR = CMakeFiles/particle-simulator.dir
+  OBJECT_FILE_DIR = CMakeFiles/particle-simulator.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/particle-simulator.dir
 
-build CMakeFiles/particulate-simulator.dir/external/src/gl.c.o: C_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/external/src/gl.c || cmake_object_order_depends_target_particulate-simulator
+build CMakeFiles/particle-simulator.dir/external/src/gl.c.o: C_COMPILER__particle-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/external/src/gl.c || cmake_object_order_depends_target_particle-simulator
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/particulate-simulator.dir/external/src/gl.c.o.d
+  DEP_FILE = CMakeFiles/particle-simulator.dir/external/src/gl.c.o.d
   FLAGS = -g
   INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
-  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
-  OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir/external/src
-  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_DIR = CMakeFiles/particle-simulator.dir
+  OBJECT_FILE_DIR = CMakeFiles/particle-simulator.dir/external/src
+  TARGET_SUPPORT_DIR = CMakeFiles/particle-simulator.dir
 
-build CMakeFiles/particulate-simulator.dir/FIGURES/sphere.cpp.o: CXX_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/FIGURES/sphere.cpp || cmake_object_order_depends_target_particulate-simulator
+build CMakeFiles/particle-simulator.dir/FIGURES/sphere.cpp.o: CXX_COMPILER__particle-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/FIGURES/sphere.cpp || cmake_object_order_depends_target_particle-simulator
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/particulate-simulator.dir/FIGURES/sphere.cpp.o.d
+  DEP_FILE = CMakeFiles/particle-simulator.dir/FIGURES/sphere.cpp.o.d
   FLAGS = -g -std=gnu++20
   INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
-  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
-  OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir/FIGURES
-  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_DIR = CMakeFiles/particle-simulator.dir
+  OBJECT_FILE_DIR = CMakeFiles/particle-simulator.dir/FIGURES
+  TARGET_SUPPORT_DIR = CMakeFiles/particle-simulator.dir
 
-build CMakeFiles/particulate-simulator.dir/FIGURES/proton.cpp.o: CXX_COMPILER__particulate-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/FIGURES/proton.cpp || cmake_object_order_depends_target_particulate-simulator
+build CMakeFiles/particle-simulator.dir/FIGURES/proton.cpp.o: CXX_COMPILER__particle-simulator_unscanned_Debug /home/alex/Github/particulate-simulator/FIGURES/proton.cpp || cmake_object_order_depends_target_particle-simulator
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/particulate-simulator.dir/FIGURES/proton.cpp.o.d
+  DEP_FILE = CMakeFiles/particle-simulator.dir/FIGURES/proton.cpp.o.d
   FLAGS = -g -std=gnu++20
   INCLUDES = -I/home/alex/Github/particulate-simulator/external/include
-  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
-  OBJECT_FILE_DIR = CMakeFiles/particulate-simulator.dir/FIGURES
-  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_DIR = CMakeFiles/particle-simulator.dir
+  OBJECT_FILE_DIR = CMakeFiles/particle-simulator.dir/FIGURES
+  TARGET_SUPPORT_DIR = CMakeFiles/particle-simulator.dir
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target particulate-simulator
+# Link build statements for EXECUTABLE target particle-simulator
 
 
 #############################################
-# Link the executable particulate-simulator
+# Link the executable particle-simulator
 
-build particulate-simulator: CXX_EXECUTABLE_LINKER__particulate-simulator_Debug CMakeFiles/particulate-simulator.dir/main.cpp.o CMakeFiles/particulate-simulator.dir/external/src/gl.c.o CMakeFiles/particulate-simulator.dir/FIGURES/sphere.cpp.o CMakeFiles/particulate-simulator.dir/FIGURES/proton.cpp.o | /usr/lib/libGL.so /usr/lib/libglfw.so.3.5 /usr/lib/libglm.a
+build particle-simulator: CXX_EXECUTABLE_LINKER__particle-simulator_Debug CMakeFiles/particle-simulator.dir/main.cpp.o CMakeFiles/particle-simulator.dir/external/src/gl.c.o CMakeFiles/particle-simulator.dir/FIGURES/sphere.cpp.o CMakeFiles/particle-simulator.dir/FIGURES/proton.cpp.o | /usr/lib/libGL.so /usr/lib/libglfw.so.3.5 /usr/lib/libglm.a
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/particulate-simulator.dir/link.d
+  DEP_FILE = CMakeFiles/particle-simulator.dir/link.d
   FLAGS = -g
-  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/particulate-simulator.dir/link.d
+  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/particle-simulator.dir/link.d
   LINK_LIBRARIES = /usr/lib/libGL.so  /usr/lib/libglfw.so.3.5  /usr/lib/libglm.a
-  OBJECT_DIR = CMakeFiles/particulate-simulator.dir
+  OBJECT_DIR = CMakeFiles/particle-simulator.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = particulate-simulator
-  TARGET_PDB = particulate-simulator.dbg
-  TARGET_SUPPORT_DIR = CMakeFiles/particulate-simulator.dir
+  TARGET_FILE = particle-simulator
+  TARGET_PDB = particle-simulator.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/particle-simulator.dir
 
 
 #############################################
@@ -147,7 +147,7 @@ build test_prep/all: phony
 #############################################
 # Folder: /home/alex/Github/particulate-simulator/build
 
-build all: phony particulate-simulator
+build all: phony particle-simulator
 
 # =============================================================================
 # Built-in targets
