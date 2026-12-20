@@ -5,6 +5,7 @@
 #include <GL/gl.h>
 #include <vector>
 #include <iostream>
+#include <print>
 
 using Matrix = std::vector<std::vector<double>>;
 
@@ -15,19 +16,24 @@ struct Quark {
     GLfloat radius;
     int slices, stacks;
     GLfloat r, g, b;
-    int color;
 
+    void change_color(GLfloat r1, GLfloat g1, GLfloat b1) {
+	r = r1;
+	g = g1;
+	b = b1;
+    };
+    void draw() const {
+	glPushMatrix();
+    	glTranslatef(x, y, z);
+    	glColor3f(r, g, b);
+    	draw_sphere(radius, slices, stacks, r, g, b);
+    	glPopMatrix();
+    }
 };
-    // colors
-    Matrix e1 = { {1}, {0}, {0} };
-    Matrix e2 = { {0}, {1}, {0} };
-    Matrix e3 = { {0}, {0}, {1} };
-  
     GLfloat coords[] = {0.0f, 0.0f, 0.0f};
-   
-
-    // Kronecker product
-    Matrix tensorProduct(const Matrix& A, const Matrix& B) {
+    
+    // Kronecker product (tensor Product).
+    Matrix tensorProduct(const Matrix& A, const Matrix& B) { 
 
     int rowsA = A.size();
     int colsA = A[0].size();
@@ -63,14 +69,23 @@ std::vector<Quark> Quarks = {
     { 1.0f, 1.5f, 1.0f, 0.4f, 20, 20, 0.0f, 1.0f, 0.0f} // green
     };
 
+constexpr GLfloat palette[3][3] = {
+    {1.0f, 0.0f, 0.0f},
+    {0.0f, 1.0f, 0.0f},
+    {0.0f, 0.0f, 1.0f}
+};
+
     void update() {
         Quarks[0].x = 0.01f;
         Quarks[0].y = 0.005f;
     };
 
 void draw_proton() {
+	static int t = 0;
 
-    auto result = tensorProduct(e1, e2);
+   /*
+    auto result = tensorProduct(y1, yn);
+    static int t = 0;
 
     std::cout << "Kronecker Product:\n";
     for (const auto& row : result) {
@@ -79,6 +94,37 @@ void draw_proton() {
         }
          std::cout << '\n';
     }
+    */
+
+
+    // Change colors (flavours)
+	for (size_t x = 0; x < Quarks.size(); ++x) {
+		const auto& c = palette[(t / 30 + x) % 3];
+		Quarks[x].change_color(c[0], c[1], c[2]);
+		Quarks[x].draw();
+		std::cout << "Quark " << x << ": "
+			  << Quarks[x].r << ", "
+			  << Quarks[x].g << ", "
+			  << Quarks[x].b << '\n';
+	}
+
+	float vertices[] = {
+	    -0.5f, -0.5f, -1.0f, // A (x, y, z)
+	     0.5f,  0.5f, -3.0f  // B (x, y, z)
+	};
+
+	 t = (t + 1) % (3 * 30);
+
+	glEnableClientState(GL_VERTEX_ARRAY);
+
+	glVertexPointer(3, GL_FLOAT, 0, vertices);
+
+	glColor3f(1.0f, 0.0f, 0.0f); // Red
+	glDrawArrays(GL_LINES, 0, 2);
+
+	glDisableClientState(GL_VERTEX_ARRAY);
+
+
     for (const auto& e: Quarks) {
         glPushMatrix();
 
