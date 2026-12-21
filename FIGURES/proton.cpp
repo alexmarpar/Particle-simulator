@@ -65,8 +65,8 @@ struct Quark {
       
 std::vector<Quark> Quarks = {
     { 0.0f, 0.0f, 0.0f, 0.4f, 30, 20, 0.0f, 0.0f, 1.0f}, // blue
-    { 0.7f, 1.5f, 0.0f, 0.4f, 20, 20, 1.0f, 0.0f, 0.0f}, // red
-    { 1.0f, 1.5f, 1.0f, 0.4f, 20, 20, 0.0f, 1.0f, 0.0f} // green
+    { 1.0f, 1.5f, 0.0f, 0.4f, 20, 20, 1.0f, 0.0f, 0.0f}, // red
+    { 1.8f, 1.5f, 1.0f, 0.4f, 20, 20, 0.0f, 1.0f, 0.0f} // green
     };
 
 constexpr GLfloat palette[3][3] = {
@@ -96,31 +96,36 @@ void draw_proton() {
     }
     */
 
-
     // Change colors (flavours)
 	for (size_t x = 0; x < Quarks.size(); ++x) {
 		const auto& c = palette[(t / 30 + x) % 3];
 		Quarks[x].change_color(c[0], c[1], c[2]);
 		Quarks[x].draw();
+		/*
 		std::cout << "Quark " << x << ": "
 			  << Quarks[x].r << ", "
 			  << Quarks[x].g << ", "
 			  << Quarks[x].b << '\n';
+		*/
 	}
 
-	float vertices[] = {
-	    -0.5f, -0.5f, -1.0f, // A (x, y, z)
-	     0.5f,  0.5f, -3.0f  // B (x, y, z)
+	std::array<float, 9> vertices = {
+		 Quarks[0].x, Quarks[0].y, Quarks[0].z,
+		 Quarks[1].x, Quarks[1].y, Quarks[1].z,
+		 Quarks[2].x, Quarks[2].y, Quarks[2].z
 	};
+
 
 	 t = (t + 1) % (3 * 30);
 
 	glEnableClientState(GL_VERTEX_ARRAY);
+	glLineWidth(2.0f);
 
-	glVertexPointer(3, GL_FLOAT, 0, vertices);
+
+	glVertexPointer(3, GL_FLOAT, 0, vertices.data());
 
 	glColor3f(1.0f, 0.0f, 0.0f); // Red
-	glDrawArrays(GL_LINES, 0, 2);
+	glDrawArrays(GL_LINE_LOOP, 0, 3);
 
 	glDisableClientState(GL_VERTEX_ARRAY);
 

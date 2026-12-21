@@ -1,3 +1,0 @@
-/home/alex/Github/particulate-simulator/CMakeFiles/particulate-simulator.dir
-/home/alex/Github/particulate-simulator/CMakeFiles/edit_cache.dir
-/home/alex/Github/particulate-simulator/CMakeFiles/rebuild_cache.dir
