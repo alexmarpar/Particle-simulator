@@ -16,7 +16,7 @@ int main() {
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 
     GLFWwindow* window = glfwCreateWindow(
-        800, 600, "Cube 3D", nullptr, nullptr
+        800, 600, "Particle simulator", nullptr, nullptr
     );
 
     if (!window) {
@@ -33,44 +33,56 @@ int main() {
 
     glEnable(GL_DEPTH_TEST);
 
-    // 1. Matrix with projection
-    glMatrixMode(GL_PROJECTION);
-    glm::mat4 projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 100.0f);
-    glLoadMatrixf(glm::value_ptr(projection));
-
-    float rotationx;
-    float rotationy;
-   
-   printf("Starting rendering...");
-    while (!glfwWindowShouldClose(window)) {
+     while (!glfwWindowShouldClose(window)) {
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, true);
 
-        // Update rotation
-        rotationx += 1.0f;
-        rotationy += 3.0f;
-
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // 2. Matrix Model-View with GLM
-        glMatrixMode(GL_MODELVIEW);
-        glm::mat4 modelView = glm::mat4(1.0f);
+	int WIDTH, HEIGHT;
 
-        // zoom out the camera of the cube
-        modelView = glm::translate(modelView, glm::vec3(0.0f, 0.0f, -5.0f));
+	glfwGetFramebufferSize(window, &WIDTH, &HEIGHT);
 
-        // Rotate over x and y 
-        modelView = glm::rotate(modelView, glm::radians(rotationx), glm::vec3(1.0f, 0.0f, 0.0f));
-        modelView = glm::rotate(modelView, glm::radians(rotationy), glm::vec3(0.0f, 1.0f, 0.0f));
+	if (HEIGHT == 0) continue;
 
-        // Send calculated matrix to OpenGL
-        glLoadMatrixf(glm::value_ptr(modelView));
-        
-        //draw_circle(3,100);   
-        draw_proton();
-        glfwSwapBuffers(window);
-        glfwPollEvents();
-    }
+	glViewport(0, 0, WIDTH, HEIGHT);
+
+	// PROJECTION
+	
+	glMatrixMode(GL_PROJECTION);
+	glLoadIdentity();
+
+	glm::mat4 projection = glm::perspective(
+	    glm::radians(45.0f),
+	    (float)WIDTH / (float)HEIGHT,
+	    0.1f,
+	    100.0f
+	);
+
+	glLoadMatrixf(glm::value_ptr(projection));
+
+	glMatrixMode(GL_MODELVIEW);
+	glLoadIdentity();
+
+	glm::vec3 cameraPos(-3.0f, 3.0f, 6.0f);
+	glm::vec3 cameraTarget(0.0f, 0.0f, 0.0f);
+	glm::vec3 cameraUp(0.0f, 1.0f, 0.0f);
+
+	glm::mat4 view = glm::lookAt(
+	    cameraPos,
+	    cameraTarget,
+	    cameraUp
+	);
+
+	glLoadMatrixf(glm::value_ptr(view));
+
+
+	// RENDER
+
+	draw_proton();
+
+	glfwSwapBuffers(window);
+	glfwPollEvents();}
 
     glfwDestroyWindow(window);
     glfwTerminate();

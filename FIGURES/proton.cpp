@@ -30,6 +30,15 @@ struct Quark {
     	glPopMatrix();
     }
 };
+
+struct GluonPair {
+    glm::vec3 pos1;
+    glm::vec3 pos2;
+
+    glm::vec3 destino1;
+    glm::vec3 destino2;
+};
+
     GLfloat coords[] = {0.0f, 0.0f, 0.0f};
     
     // Kronecker product (tensor Product).
@@ -62,6 +71,50 @@ struct Quark {
 
     return result;
 }
+
+bool eject_gluon_pair(GluonPair& g, float speed) {	
+	glm::vec3 dir1 = g.destino1 - g.pos1;
+	glm::vec3 dir2 = g.destino2 - g.pos2;
+
+
+	float dist1 = glm::length(dir1);
+	float dist2 = glm::length(dir2);
+
+	if (dist1 > 0.01f) {
+		g.pos1 += glm::normalize(dir1) * speed;
+	    }
+
+	if (dist2 > 0.01f) {
+		g.pos2 += glm::normalize(dir2) * speed;
+	}
+
+	std::cout << "BEFORE:"
+          << " White= " << dist1
+          << " Blue = " << dist2 << std::endl;
+
+	bool active1 = glm::length(g.destino1 - g.pos1) > 0.01f;
+	bool active2 = glm::length(g.destino2 - g.pos2) > 0.01f;
+	
+	if (!active1 && !active2) {
+		return false;
+	}
+
+	if (active1) {
+	glPushMatrix();
+	glTranslatef(g.pos1.x, g.pos1.y, g.pos1.z);
+	draw_sphere(0.2f, 30, 20, 0.502f, 0.0f, 0.502f);
+	glPopMatrix();
+	}
+
+	if (active2) {
+	glPushMatrix();
+	glTranslatef(g.pos2.x, g.pos2.y, g.pos2.z);
+	draw_sphere(0.2f, 30, 20, 0.0f, 0.0f, 1.0f);
+	glPopMatrix();
+	}
+
+	return true;
+}
       
 std::vector<Quark> Quarks = {
     { 0.0f, 0.0f, 0.0f, 0.4f, 30, 20, 0.0f, 0.0f, 1.0f}, // blue
@@ -80,21 +133,29 @@ constexpr GLfloat palette[3][3] = {
         Quarks[0].y = 0.005f;
     };
 
+glm::vec3 offset1(0.3f, 0.2f, 0.0f);
+glm::vec3 offset2(-0.3f, -0.2f, 0.0f);
+
+
+glm::vec3 destino(
+    Quarks[1].x,
+    Quarks[1].y,
+    Quarks[1].z
+);
+
+GluonPair gluon = { 
+    glm::vec3(Quarks[0].x, Quarks[0].y, Quarks[0].z) + offset1,
+    glm::vec3(Quarks[0].x, Quarks[0].y, Quarks[0].z) + offset2,
+
+    destino + offset1,
+    destino + offset2
+};
+
+float velocidad = 0.05f; 
+
 void draw_proton() {
 	static int t = 0;
 
-   /*
-    auto result = tensorProduct(y1, yn);
-    static int t = 0;
-
-    std::cout << "Kronecker Product:\n";
-    for (const auto& row : result) {
-         for (double valor : row) {
-         std::cout << valor << '\t'; 
-        }
-         std::cout << '\n';
-    }
-    */
 
     // Change colors (flavours)
 	for (size_t x = 0; x < Quarks.size(); ++x) {
@@ -115,12 +176,12 @@ void draw_proton() {
 		 Quarks[2].x, Quarks[2].y, Quarks[2].z
 	};
 
-
-	 t = (t + 1) % (3 * 30);
+	t = (t + 1) % (3 * 30);
 
 	glEnableClientState(GL_VERTEX_ARRAY);
 	glLineWidth(2.0f);
 
+	eject_gluon_pair(gluon, velocidad);
 
 	glVertexPointer(3, GL_FLOAT, 0, vertices.data());
 
