@@ -1,11 +1,12 @@
 #include <glad/gl.h>
-#include "figures.h"
+#include "../../include/rendering.h"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <GL/gl.h>
 #include <vector>
 #include <iostream>
 #include <print>
+#include <algorithm>
 
 using Matrix = std::vector<std::vector<double>>;
 
@@ -40,37 +41,6 @@ struct GluonPair {
 };
 
     GLfloat coords[] = {0.0f, 0.0f, 0.0f};
-    
-    // Kronecker product (tensor Product).
-    Matrix tensorProduct(const Matrix& A, const Matrix& B) { 
-
-    int rowsA = A.size();
-    int colsA = A[0].size();
-
-    int rowsB = B.size();
-    int colsB = B[0].size();
-
-    Matrix result(
-        rowsA * rowsB,
-        std::vector<double>(colsA * colsB, 0)
-    );
-
-    for (int i = 0; i < rowsA; i++) {
-        for (int j = 0; j < colsA; j++) {
-
-            for (int k = 0; k < rowsB; k++) {
-                for (int l = 0; l < colsB; l++) {
-
-                    result[i * rowsB + k][j * colsB + l] =
-                        A[i][j] * B[k][l];
-
-                }
-            }
-        }
-    }
-
-    return result;
-}
 
 bool eject_gluon_pair(GluonPair& g, float speed) {	
 	glm::vec3 dir1 = g.destino1 - g.pos1;
@@ -81,16 +51,14 @@ bool eject_gluon_pair(GluonPair& g, float speed) {
 	float dist2 = glm::length(dir2);
 
 	if (dist1 > 0.01f) {
-		g.pos1 += glm::normalize(dir1) * speed;
-	    }
+        float step = std::min(speed, dist1);
+        g.pos1 += glm::normalize(dir1) * step;
+    	    }
 
 	if (dist2 > 0.01f) {
-		g.pos2 += glm::normalize(dir2) * speed;
+		float step = std::min(speed, dist2);
+        g.pos2 += glm::normalize(dir2) * step;
 	}
-
-	std::cout << "BEFORE:"
-          << " White= " << dist1
-          << " Blue = " << dist2 << std::endl;
 
 	bool active1 = glm::length(g.destino1 - g.pos1) > 0.01f;
 	bool active2 = glm::length(g.destino2 - g.pos2) > 0.01f;
@@ -119,7 +87,7 @@ bool eject_gluon_pair(GluonPair& g, float speed) {
 std::vector<Quark> Quarks = {
     { 0.0f, 0.0f, 0.0f, 0.4f, 30, 20, 0.0f, 0.0f, 1.0f}, // blue
     { 1.0f, 1.5f, 0.0f, 0.4f, 20, 20, 1.0f, 0.0f, 0.0f}, // red
-    { 1.8f, 1.5f, 1.0f, 0.4f, 20, 20, 0.0f, 1.0f, 0.0f} // green
+    { -1.0f, 2.5f, 0.0f, 0.4f, 20, 20, 0.0f, 1.0f, 0.0f} // green
     };
 
 constexpr GLfloat palette[3][3] = {
@@ -136,39 +104,85 @@ constexpr GLfloat palette[3][3] = {
 glm::vec3 offset1(0.3f, 0.2f, 0.0f);
 glm::vec3 offset2(-0.3f, -0.2f, 0.0f);
 
+GluonPair createGluonPair(int quarkIndex) {
 
-glm::vec3 destino(
-    Quarks[1].x,
-    Quarks[1].y,
-    Quarks[1].z
-);
+    int nextQuark = (quarkIndex + 1) % Quarks.size();
 
-GluonPair gluon = { 
-    glm::vec3(Quarks[0].x, Quarks[0].y, Quarks[0].z) + offset1,
-    glm::vec3(Quarks[0].x, Quarks[0].y, Quarks[0].z) + offset2,
+    glm::vec3 origin(
+        Quarks[quarkIndex].x,
+        Quarks[quarkIndex].y,
+        Quarks[quarkIndex].z
+    );
 
-    destino + offset1,
-    destino + offset2
-};
+    glm::vec3 destination(
+        Quarks[nextQuark].x,
+        Quarks[nextQuark].y,
+        Quarks[nextQuark].z
+    );
 
-float velocidad = 0.05f; 
+    return {
+        origin + offset1,
+        origin + offset2,
+
+        destination + offset1,
+        destination + offset2
+    };
+}
+float speed = 0.1f; 
+
+std::vector<GluonPair> gluonPairs;
+
+void initialize_gluons() {
+    gluonPairs.clear();
+
+    gluonPairs.push_back(createGluonPair(0));
+}
+
+int targetQuark = 1;
+
+void change_gluon_destination(GluonPair& gp) {
+    
+    glm::vec3 oldDestination1 = gp.destino1;
+    glm::vec3 oldDestination2 = gp.destino2;
+
+    targetQuark = (targetQuark + 1) % Quarks.size();
+
+    glm::vec3 destination(
+        Quarks[targetQuark].x,
+        Quarks[targetQuark].y,
+        Quarks[targetQuark].z
+    );
+
+    gp.pos1 = oldDestination1;
+    gp.pos2 = oldDestination2;
+
+    gp.destino1 = destination + offset1;
+    gp.destino2 = destination + offset2;
+}
 
 void draw_proton() {
 	static int t = 0;
+    static bool initialized = false;
 
-
+    if (!initialized) {
+        initialize_gluons();
+        initialized = true;
+    }
+    
     // Change colors (flavours)
 	for (size_t x = 0; x < Quarks.size(); ++x) {
 		const auto& c = palette[(t / 30 + x) % 3];
 		Quarks[x].change_color(c[0], c[1], c[2]);
 		Quarks[x].draw();
-		/*
-		std::cout << "Quark " << x << ": "
-			  << Quarks[x].r << ", "
-			  << Quarks[x].g << ", "
-			  << Quarks[x].b << '\n';
-		*/
 	}
+    for (auto& gp : gluonPairs) {
+
+    bool active = eject_gluon_pair(gp, speed);
+    if (!active) {
+        change_gluon_destination(gp);
+    }
+    }
+
 
 	std::array<float, 9> vertices = {
 		 Quarks[0].x, Quarks[0].y, Quarks[0].z,
@@ -181,7 +195,6 @@ void draw_proton() {
 	glEnableClientState(GL_VERTEX_ARRAY);
 	glLineWidth(2.0f);
 
-	eject_gluon_pair(gluon, velocidad);
 
 	glVertexPointer(3, GL_FLOAT, 0, vertices.data());
 

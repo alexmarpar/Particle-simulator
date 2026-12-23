@@ -1,5 +1,5 @@
 #include <glad/gl.h>
-#include "figures.h"
+#include "rendering.h"
 #include <numbers>
 #include <cmath>
 

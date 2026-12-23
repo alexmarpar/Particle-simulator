@@ -4,7 +4,8 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include "FIGURES/figures.h"
+#include "../include/rendering.h"
+#include "physics/figures.h"
 
 int main() {
     if (!glfwInit()) {
@@ -64,7 +65,7 @@ int main() {
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
 
-	glm::vec3 cameraPos(-3.0f, 3.0f, 6.0f);
+	glm::vec3 cameraPos(4.0f, 3.0f, 6.0f);
 	glm::vec3 cameraTarget(0.0f, 0.0f, 0.0f);
 	glm::vec3 cameraUp(0.0f, 1.0f, 0.0f);
 
@@ -75,7 +76,6 @@ int main() {
 	);
 
 	glLoadMatrixf(glm::value_ptr(view));
-
 
 	// RENDER
 
